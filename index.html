@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Himanshi Garg — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:  #1C2B1E;
+      --moss:    #2E4A2F;
+      --clay:    #D4622A;
+      --sun:     #F0C93A;
+      --cream:   #F4EFDF;
+      --paper:   #EDE8D5;
+      --ink:     #0E1A0F;
+      --muted:   #6B7E6D;
+      --white:   #FAFAF7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--forest);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 52px;
+      background: var(--forest);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--sun);
+      letter-spacing: 0.5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo .dot {
+      width: 7px; height: 7px; background: var(--clay); border-radius: 50%;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--cream);
+      font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase;
+      opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--sun); }
+    .nav-cta {
+      background: var(--clay); color: var(--white);
+      padding: 9px 22px; font-size: 0.75rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; border-radius: 3px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--sun); color: var(--ink); transform: translateY(-2px); }
+
+    /* ───── HERO ───── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 60px 52px 60px 52px;
+      position: relative; z-index: 2;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(240,201,58,0.12); border: 1px solid rgba(240,201,58,0.3);
+      color: var(--sun); padding: 6px 14px; border-radius: 50px;
+      font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 24px; width: fit-content;
+    }
+    .hero-tag::before { content: '◆'; font-size: 0.55rem; }
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .hero-title .italic { font-style: italic; color: var(--sun); }
+    /* stacked ghost text */
+    .hero-bg-text {
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Fraunces', serif;
+      font-size: clamp(5rem, 12vw, 11rem);
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.05);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(244,239,223,0.65);
+      max-width: 420px;
+      margin: 20px 0 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      background: var(--clay); color: var(--white);
+      padding: 13px 28px; font-size: 0.8rem; letter-spacing: 1px;
+      text-transform: uppercase; text-decoration: none; border-radius: 3px;
+      transition: background 0.2s, transform 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: #b84e1f; transform: translateY(-2px); }
+    .btn-ghost {
+      color: var(--cream); font-size: 0.8rem; letter-spacing: 1px;
+      text-transform: uppercase; text-decoration: none;
+      border-bottom: 1px solid rgba(244,239,223,0.4);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--sun); border-color: var(--sun); }
+
+    /* hero right */
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding: 40px 52px 0 0;
+    }
+    .hero-photo-frame {
+      width: 320px; height: 400px;
+      background: var(--moss);
+      border-radius: 180px 180px 8px 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7rem;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid rgba(240,201,58,0.2);
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, var(--forest) 100%);
+    }
+    .contact-bubble {
+      position: absolute; bottom: 40px; left: -20px;
+      background: var(--ink); border: 1px solid rgba(240,201,58,0.25);
+      border-radius: 12px; padding: 16px 22px;
+      z-index: 5;
+    }
+    .contact-bubble p { font-size: 0.72rem; color: var(--sun); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-bubble .cval { font-size: 0.88rem; color: var(--cream); font-family: 'DM Mono', monospace; }
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(244,239,223,0.35); z-index: 10;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-cue::after { content: '↓'; font-size: 1rem; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ───── SECTION COMMON ───── */
+    .section { padding: 90px 52px; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--clay); margin-bottom: 20px;
+    }
+    .section-label::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--clay); }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+    .section-title em { font-style: italic; color: var(--sun); }
+
+    /* ───── HELLO SECTION ───── */
+    .hello-section {
+      background: var(--cream); color: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: start;
+    }
+    .hello-section .section-label { color: var(--clay); }
+    .hello-section .section-title { color: var(--ink); }
+    .hello-section .section-title em { color: var(--clay); }
+    .hello-body {
+      font-size: 1rem; line-height: 1.85;
+      color: #3D3D2A; max-width: 500px;
+    }
+    .hello-body p { margin-bottom: 16px; }
+    .hello-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .htag {
+      background: var(--forest); color: var(--cream);
+      padding: 8px 18px; border-radius: 50px;
+      font-size: 0.78rem; letter-spacing: 0.5px;
+    }
+    /* right card */
+    .hello-right { display: flex; flex-direction: column; gap: 20px; }
+    .info-card {
+      background: var(--forest); color: var(--cream);
+      border-radius: 14px; padding: 28px;
+      border-left: 3px solid var(--sun);
+    }
+    .info-card .ic-label {
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--sun); margin-bottom: 6px;
+    }
+    .info-card .ic-value { font-size: 1.05rem; font-weight: 500; }
+    .info-card .ic-sub { font-size: 0.82rem; color: rgba(244,239,223,0.55); margin-top: 4px; }
+
+    /* ───── EDUCATION ───── */
+    .edu-section { background: var(--moss); }
+    .edu-grid { display: flex; flex-direction: column; gap: 0; }
+    .edu-row {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 28px; align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .edu-row:last-child { border-bottom: none; }
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem; color: var(--sun);
+      padding-top: 4px;
+    }
+    .edu-degree { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--cream); margin-bottom: 4px; }
+    .edu-place { font-size: 0.85rem; color: rgba(244,239,223,0.55); }
+    .edu-badge {
+      display: inline-block; background: var(--clay);
+      color: var(--white); font-size: 0.68rem; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 3px;
+      margin-top: 8px;
+    }
+
+    /* ───── EXPERIENCE ───── */
+    .exp-section { background: var(--ink); }
+    .exp-block {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+    }
+    .exp-card {
+      background: var(--forest);
+      border-radius: 16px; padding: 36px;
+      border-top: 3px solid var(--sun);
+      transition: transform 0.3s;
+    }
+    .exp-card:hover { transform: translateY(-6px); }
+    .exp-year { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--sun); margin-bottom: 10px; }
+    .exp-title { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: 6px; }
+    .exp-org { font-size: 0.85rem; color: rgba(244,239,223,0.55); margin-bottom: 16px; }
+    .exp-desc { font-size: 0.9rem; line-height: 1.75; color: rgba(244,239,223,0.7); }
+    .exp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .exp-chip {
+      background: rgba(240,201,58,0.1); border: 1px solid rgba(240,201,58,0.25);
+      color: var(--sun); padding: 5px 14px; border-radius: 50px;
+      font-size: 0.72rem; letter-spacing: 0.5px;
+    }
+
+    /* ───── SKILLS ───── */
+    .skills-section {
+      background: var(--paper); color: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    }
+    .skills-section .section-label { color: var(--clay); }
+    .skills-section .section-title { color: var(--ink); }
+    .skills-section .section-title em { color: var(--clay); }
+    .skill-col h4 {
+      font-family: 'Fraunces', serif; font-size: 1.1rem;
+      color: var(--ink); margin-bottom: 20px;
+      padding-bottom: 10px; border-bottom: 1.5px solid rgba(0,0,0,0.1);
+    }
+    .skill-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .skill-item:last-child { border-bottom: none; }
+    .skill-name { font-size: 0.9rem; color: #3D3D2A; }
+    .skill-bar {
+      width: 100px; height: 4px; background: rgba(0,0,0,0.1);
+      border-radius: 4px; overflow: hidden;
+    }
+    .skill-fill { height: 100%; background: var(--clay); border-radius: 4px; }
+    .soft-chips { display: flex; flex-direction: column; gap: 10px; }
+    .soft-chip {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--forest); color: var(--cream);
+      padding: 14px 20px; border-radius: 10px; font-size: 0.88rem;
+    }
+    .soft-chip .icon { font-size: 1.2rem; }
+
+    /* ───── HOBBIES / ART ───── */
+    .hobbies-section { background: var(--forest); }
+    .hobbies-intro { max-width: 540px; font-size: 0.97rem; line-height: 1.8; color: rgba(244,239,223,0.65); margin-bottom: 50px; }
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .hobby-card {
+      background: var(--moss);
+      border-radius: 16px; padding: 32px 28px;
+      transition: transform 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .hobby-card:hover { transform: translateY(-6px); background: #3a5c3c; }
+    .hobby-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .hobby-name { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--cream); margin-bottom: 6px; }
+    .hobby-desc { font-size: 0.82rem; color: rgba(244,239,223,0.55); line-height: 1.65; }
+    .hobby-card.featured {
+      background: var(--clay); grid-column: span 1;
+    }
+    .hobby-card.featured:hover { background: #b84e1f; }
+    .hobby-card.featured .hobby-desc { color: rgba(255,255,255,0.75); }
+
+    /* sports strip */
+    .sports-strip {
+      display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap;
+    }
+    .sport-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(240,201,58,0.1); border: 1px solid rgba(240,201,58,0.3);
+      color: var(--cream); padding: 12px 22px; border-radius: 50px;
+      font-size: 0.88rem; transition: background 0.25s;
+    }
+    .sport-pill:hover { background: rgba(240,201,58,0.2); }
+
+    /* ───── CONTACT ───── */
+    .contact-section { background: var(--ink); text-align: center; }
+    .contact-section .section-label { justify-content: center; }
+    .contact-section .section-label::before { display: none; }
+    .contact-section .section-title { text-align: center; }
+    .contact-grid {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
+      margin-top: 40px;
+    }
+    .contact-card {
+      background: var(--forest); border-radius: 14px;
+      padding: 32px 40px; min-width: 220px;
+      border-top: 2px solid var(--sun);
+      transition: transform 0.25s;
+    }
+    .contact-card:hover { transform: translateY(-5px); }
+    .contact-card .c-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .contact-card .c-type { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--sun); margin-bottom: 6px; }
+    .contact-card .c-val { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: var(--cream); word-break: break-all; }
+    .closing-quote {
+      max-width: 480px; margin: 60px auto 0;
+      font-family: 'Fraunces', serif; font-style: italic;
+      font-size: 1.5rem; color: rgba(244,239,223,0.35);
+      line-height: 1.5;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--moss); padding: 22px 52px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    footer p { font-size: 0.75rem; color: rgba(244,239,223,0.4); letter-spacing: 1px; }
+    footer .f-logo {
+      font-family: 'Fraunces', serif; font-size: 1rem;
+      color: var(--sun); font-style: italic;
+    }
+
+    /* ───── REVEAL ───── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+      .hero-left { padding: 40px 24px; }
+      .hero-right { padding: 0 24px; align-items: center; }
+      .hero-photo-frame { width: 240px; height: 300px; }
+      .section { padding: 60px 24px; }
+      .hello-section { grid-template-columns: 1fr; }
+      .exp-block { grid-template-columns: 1fr; }
+      .skills-section { grid-template-columns: 1fr; }
+      .hobbies-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span class="dot"></span> Dr. H. Garg</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">BDS · MBA Student · Artist</div>
+      <h1 class="hero-title">
+        Dr.<br/>
+        Himan<span class="italic">shi</span><br/>
+        Garg
+      </h1>
+      <p class="hero-sub">
+        Dental graduate turned business student — with 2 years of clinical practice, 
+        a growing passion for healthcare administration, and a sketchbook always nearby.
+        Quietly ambitious. Occasionally goofy.
+      </p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#hobbies" class="btn-ghost">See my art →</a>
+      </div>
+    </div>
+
+    <div class="hero-bg-text">PORTFOLIO<br/>PORTFOLIO<br/>PORTFOLIO</div>
+
+    <div class="hero-right">
+      <div class="hero-photo-frame">
+        🦷
+        <div class="contact-bubble">
+          <p>Based in</p>
+          <div class="cval">India · XIM University</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">Scroll</div>
+  </section>
+
+  <!-- HELLO / ABOUT -->
+  <section id="about" class="section hello-section">
+    <div class="reveal-left">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Hello,<br/>I'm <em>Himanshi!</em></h2>
+      <div class="hello-body">
+        <p>
+          I'm a dentist by training, a businessperson by curiosity, and an artist by soul.
+          After completing my BDS and spending two years in active dental practice, 
+          I found myself drawn to the <strong>bigger picture</strong> — how healthcare systems run, 
+          how businesses are built, and how people lead organisations.
+        </p>
+        <p>
+          That curiosity brought me to <strong>XIM University</strong>, where I'm currently pursuing 
+          my MBA in Business Management. I'm a self-described introvert who secretly loves making people laugh.
+        </p>
+        <p>
+          When I'm not studying case studies or going through market strategies, 
+          you'll find me sketching something, mid-crochet, or turning clay into a tiny sculpture.
+        </p>
+      </div>
+      <div class="hello-tags">
+        <span class="htag">🦷 Dental Graduate</span>
+        <span class="htag">📊 MBA Student</span>
+        <span class="htag">🎨 Artist</span>
+        <span class="htag">🧶 Crafter</span>
+        <span class="htag">🤫 Introvert</span>
+        <span class="htag">😄 Goofy at heart</span>
+      </div>
+    </div>
+
+    <div class="hello-right reveal-right">
+      <div class="info-card">
+        <div class="ic-label">Degree</div>
+        <div class="ic-value">Bachelor of Dental Surgery (BDS)</div>
+        <div class="ic-sub">Dental Graduate</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Current Program</div>
+        <div class="ic-value">MBA — Business Management</div>
+        <div class="ic-sub">XIM University</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Work Experience</div>
+        <div class="ic-value">2 Years as Dental Practitioner</div>
+        <div class="ic-sub">Clinical Practice · Patient Care · Diagnosis</div>
+      </div>
+      <div class="info-card" style="border-left-color: var(--clay);">
+        <div class="ic-label">Fun Fact</div>
+        <div class="ic-value">Introvert with a goofy side 😄</div>
+        <div class="ic-sub">And yes, I do judge your brushing habits.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section edu-section">
+    <div class="reveal">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic <em>Journey</em></h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-row">
+        <div class="edu-year">2022 – Present</div>
+        <div>
+          <div class="edu-degree">MBA — Business Management</div>
+          <div class="edu-place">XIM University</div>
+          <span class="edu-badge">Currently Pursuing</span>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">Completed</div>
+        <div>
+          <div class="edu-degree">Bachelor of Dental Surgery (BDS)</div>
+          <div class="edu-place">Dental College · India</div>
+          <span class="edu-badge">Graduated</span>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year">2017 – 2022</div>
+        <div>
+          <div class="edu-degree">Pre-Dental & Schooling</div>
+          <div class="edu-place">Science stream — Biology focus</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section exp-section">
+    <div class="reveal">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Where I've <em>Worked</em></h2>
+    </div>
+    <div class="exp-block">
+      <div class="exp-card reveal">
+        <div class="exp-year">2 Years · Full-time</div>
+        <div class="exp-title">Dental Practitioner</div>
+        <div class="exp-org">Private Dental Practice · India</div>
+        <div class="exp-desc">
+          Provided end-to-end patient care including diagnosis, treatment planning, 
+          and clinical procedures. Developed strong communication and patient management 
+          skills while working across diverse patient demographics.
+        </div>
+        <div class="exp-chips">
+          <span class="exp-chip">#PatientCare</span>
+          <span class="exp-chip">#ClinicalPractice</span>
+          <span class="exp-chip">#Diagnosis</span>
+          <span class="exp-chip">#Healthcare</span>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-year">2022 – Present</div>
+        <div class="exp-title">MBA Student</div>
+        <div class="exp-org">XIM University · Business Management</div>
+        <div class="exp-desc">
+          Pivoting from clinical healthcare to business administration — studying strategy, 
+          operations, finance, and organisational behaviour. Bringing a unique 
+          healthcare practitioner's perspective into every business case.
+        </div>
+        <div class="exp-chips">
+          <span class="exp-chip">#Strategy</span>
+          <span class="exp-chip">#BusinessMgmt</span>
+          <span class="exp-chip">#HealthcareAdmin</span>
+          <span class="exp-chip">#Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section skills-section">
+    <div class="reveal-left">
+      <div class="section-label">Technical Skills</div>
+      <h2 class="section-title">What I <em>Bring</em></h2>
+      <div class="skill-col">
+        <h4>Professional Skills</h4>
+        <div class="skill-item">
+          <span class="skill-name">Clinical Dentistry</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Patient Management</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Business Strategy</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Healthcare Administration</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Research & Analysis</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-label" style="color: var(--clay);">Soft Skills</div>
+      <h2 class="section-title" style="color: var(--ink);">Coding <em>skills</em></h2>
+      <div class="soft-chips">
+        <div class="soft-chip"><span class="icon">🗣️</span> Clear & Empathetic Communicator</div>
+        <div class="soft-chip"><span class="icon">🔍</span> Attention to Detail</div>
+        <div class="soft-chip"><span class="icon">🧩</span> Problem Solving</div>
+        <div class="soft-chip"><span class="icon">📚</span> Quick Learner</div>
+        <div class="soft-chip"><span class="icon">🤝</span> Team Collaboration</div>
+        <div class="soft-chip"><span class="icon">🎯</span> Goal-oriented Mindset</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies" class="section hobbies-section">
+    <div class="reveal">
+      <div class="section-label">Hobbies & Interests</div>
+      <h2 class="section-title">Life Beyond <em>Textbooks</em></h2>
+      <p class="hobbies-intro">
+        Art has always been my anchor. Whether I'm sketching a face, painting on canvas, 
+        crocheting a cozy something, or sculpting little worlds by hand — creating things 
+        keeps me sane, curious, and genuinely happy.
+      </p>
+    </div>
+    <div class="hobbies-grid reveal">
+      <div class="hobby-card featured">
+        <div class="hobby-icon">🎨</div>
+        <div class="hobby-name">Sketching & Painting</div>
+        <div class="hobby-desc">My original creative outlet. From quick pencil sketches to full canvas paintings — I love capturing moods, faces, and ideas in visual form.</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🧶</div>
+        <div class="hobby-name">Crochet</div>
+        <div class="hobby-desc">There's something meditative about yarn and a hook. I love making things that are both handmade and genuinely useful.</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🏺</div>
+        <div class="hobby-name">Handmade Sculptures</div>
+        <div class="hobby-desc">Turning raw clay or material into tiny sculpted figures — detail-oriented work that appeals to the same precision dentistry does.</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🎵</div>
+        <div class="hobby-name">Art & Craft</div>
+        <div class="hobby-desc">Beyond the specific mediums — I love all things handmade. DIY, mixed media, textures, and the joy of making something from nothing.</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🏸</div>
+        <div class="hobby-name">Badminton</div>
+        <div class="hobby-desc">Beginner level, but fully committed. Great way to move, de-stress, and occasionally embarrass myself on the court.</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-icon">🏐</div>
+        <div class="hobby-name">Volleyball</div>
+        <div class="hobby-desc">A sport I play for the love of the game — beginner level, great for teamwork and burning off post-MBA stress.</div>
+      </div>
+    </div>
+
+    <div class="sports-strip reveal">
+      <div class="sport-pill"><span>🏸</span> Badminton — Beginner</div>
+      <div class="sport-pill"><span>🏐</span> Volleyball — Beginner</div>
+      <div class="sport-pill"><span>💪</span> Playing for fun, not records</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact-section">
+    <div class="reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's <em>Connect</em></h2>
+      <p style="color:rgba(244,239,223,0.55); max-width:420px; margin:0 auto; font-size:0.95rem; line-height:1.75;">
+        Whether it's about dentistry, business, collaboration, or you just want to talk art — 
+        I'm always happy to hear from you.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="c-icon">📞</div>
+          <div class="c-type">Mobile</div>
+          <div class="c-val">+91 82698 10935</div>
+        </div>
+        <div class="contact-card">
+          <div class="c-icon">✉️</div>
+          <div class="c-type">Email</div>
+          <div class="c-val">himanshigarg251999@gmail.com</div>
+        </div>
+        <div class="contact-card">
+          <div class="c-icon">🏫</div>
+          <div class="c-type">Institution</div>
+          <div class="c-val">XIM University · MBA</div>
+        </div>
+      </div>
+      <p class="closing-quote">"Dentistry taught me precision. Business is teaching me perspective. Art keeps me human."</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="f-logo">Dr. Himanshi Garg</span>
+    <p>BDS · MBA Student · Artist · XIM University</p>
+    <p>Portfolio · 2024</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const allReveal = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    allReveal.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
